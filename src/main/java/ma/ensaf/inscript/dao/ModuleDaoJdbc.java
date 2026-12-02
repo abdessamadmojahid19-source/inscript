@@ -22,7 +22,7 @@ public class ModuleDaoJdbc implements ModuleDao {
     }
 
     private Module lire(ResultSet rs) throws SQLException {
-        Module m = new Module();   // adapt to the provided Module (setters or constructor)
+        Module m = new Module();   // adapt to the provided Module (setters or constructor).
         m.setCode(rs.getString("code"));
         m.setIntitule(rs.getString("intitule"));
         m.setFiliere(rs.getString("filiere"));
