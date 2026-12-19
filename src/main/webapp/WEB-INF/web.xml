@@ -1,34 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
-         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
-         version="6.0">
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
 
-  <display-name>Inscript'ENSA - TP 1</display-name>
+    <display-name>Inscript'ENSA - TP 3</display-name>
 
-  <request-character-encoding>UTF-8</request-character-encoding>
-  <response-character-encoding>UTF-8</response-character-encoding>
+    <!-- Paramètres de l'application. -->
+    <context-param>
+        <param-name>anneeUniversitaire</param-name>
+        <param-value>2026-2027</param-value>
+    </context-param>
+    <context-param>
+        <param-name>admin.motDePasse</param-name>
+        <param-value>admin2026</param-value>
+    </context-param>
 
-  <welcome-file-list>
-    <welcome-file>index.html</welcome-file>
-  </welcome-file-list>
+    <request-character-encoding>UTF-8</request-character-encoding>
+    <response-character-encoding>UTF-8</response-character-encoding>
 
-  <context-param>
-    <param-name>db.url</param-name>
-    <param-value>jdbc:mysql://localhost:3306/inscript_ensa</param-value>
-  </context-param>
-  <context-param>
-    <param-name>db.utilisateur</param-name>
-    <param-value>inscript</param-value>
-  </context-param>
-  <context-param>
-    <param-name>db.motDePasse</param-name>
-    <param-value>inscript2026</param-value>
-  </context-param>
-  <context-param>
-    <param-name>delaiVerificationMs</param-name>
-    <param-value>5000</param-value>
-  </context-param>
+    <!-- Les filtres sont déclarés et ordonnés ici : l'ordre des mappings compte. -->
+    <filter>
+        <filter-name>JournalFilter</filter-name>
+        <filter-class>ma.ensaf.inscript.filtre.JournalFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>MaintenanceFilter</filter-name>
+        <filter-class>ma.ensaf.inscript.filtre.MaintenanceFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>ma.ensaf.inscript.filtre.AuthFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AdminFilter</filter-name>
+        <filter-class>ma.ensaf.inscript.filtre.AdminFilter</filter-class>
+    </filter>
 
+    <filter-mapping>
+        <filter-name>JournalFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>MaintenanceFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/etudiant/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>FORWARD</dispatcher>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AdminFilter</filter-name>
+        <url-pattern>/admin/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+        <dispatcher>FORWARD</dispatcher>
+    </filter-mapping>
+
+    <session-config>
+        <session-timeout>15</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
 </web-app>

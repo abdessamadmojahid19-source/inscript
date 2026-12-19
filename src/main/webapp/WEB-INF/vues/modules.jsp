@@ -2,32 +2,40 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="entete.jspf" %>
 
-<c:if test="${not empty message}">
-    <p><strong><c:out value="${message}"/></strong></p>
+<h2>Catalogue des modules</h2>
+<c:if test="${not empty requestScope.message}">
+    <p class="erreur"><c:out value="${requestScope.message}" /></p>
 </c:if>
 
-<p>Filière :
-    <a href="<c:url value='/modules?filiere=GI'/>">GI</a> |
-    <a href="<c:url value='/modules?filiere=GM'/>">GM</a> |
-    <a href="<c:url value='/modules'/>">toutes</a>
+<p>Choisissez une filière :</p>
+<p>
+    <a href="${pageContext.request.contextPath}/modules?filiere=toutes">Toutes les filières</a> ·
+    <a href="${pageContext.request.contextPath}/modules?filiere=GI">GI</a> ·
+    <a href="${pageContext.request.contextPath}/modules?filiere=GM">GM</a>
 </p>
+<p>Filtre actif : <strong><c:out value="${requestScope.filiereActive}" /></strong></p>
 
-<table border="1">
-    <tr><th>Code</th><th>Intitulé</th><th>Filière</th><th>Semestre</th><th>Places</th></tr>
-    <c:forEach var="m" items="${modules}">
-        <tr>
-            <td><a href="<c:url value='/modules/${m.code}'/>"><c:out value="${m.code}"/></a></td>
-            <td><c:out value="${m.intitule}"/></td>
-            <td><c:out value="${m.filiere}"/></td>
-            <td>S<c:out value="${m.semestre}"/></td>
-            <td>
-                <c:choose>
-                    <c:when test="${m.places == 0}">complet</c:when>
-                    <c:otherwise><c:out value="${m.places}"/></c:otherwise>
-                </c:choose>
-            </td>
-        </tr>
-    </c:forEach>
-</table>
+<c:choose>
+    <c:when test="${empty requestScope.modules}">
+        <p>Aucun module à afficher.</p>
+    </c:when>
+    <c:otherwise>
+        <table>
+            <thead><tr><th>Code</th><th>Intitulé</th><th>Filière</th><th>Semestre</th><th>Places</th></tr></thead>
+            <tbody>
+            <c:forEach var="module" items="${requestScope.modules}">
+                <c:url var="moduleUrl" value="/modules/${module.code}" />
+                <tr>
+                    <td><a href="${moduleUrl}"><c:out value="${module.code}" /></a></td>
+                    <td><c:out value="${module.intitule}" /></td>
+                    <td><c:out value="${module.filiere}" /></td>
+                    <td><c:out value="${module.semestre}" /></td>
+                    <td><c:choose><c:when test="${module.complet}">complet</c:when><c:otherwise><c:out value="${module.places}" /></c:otherwise></c:choose></td>
+                </tr>
+            </c:forEach>
+            </tbody>
+        </table>
+    </c:otherwise>
+</c:choose>
 
 <%@ include file="pied.jspf" %>

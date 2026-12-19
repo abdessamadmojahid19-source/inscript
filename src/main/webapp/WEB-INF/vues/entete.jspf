@@ -1,33 +1,34 @@
+<%@ page pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title><c:out value="${titre}"/> - Inscript'ENSA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><c:out value="${titre}" default="Inscript'ENSA" /></title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 960px; margin: 32px auto; padding: 0 18px; line-height: 1.55; color: #172033; }
+        header, footer { padding: 14px 0; border-bottom: 1px solid #d8dee9; }
+        footer { margin-top: 32px; border-top: 1px solid #d8dee9; border-bottom: 0; color: #526078; }
+        nav a { margin-right: 14px; }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+        th, td { padding: 9px 11px; border: 1px solid #d8dee9; text-align: left; }
+        th { background: #f1f5f9; }
+        .erreur { color: #a11; }
+        .succes { color: #176b3a; }
+        label { display: inline-block; margin: 5px 0; }
+        input, select, button { padding: 7px; }
+    </style>
 </head>
 <body>
-<nav>
-    <a href="<c:url value='/modules'/>">Catalogue</a>
-    <c:if test="${sessionScope.role == 'etudiant'}">
-        | <a href="<c:url value='/etudiant/dossier'/>">Mon dossier</a>
-        | <a href="<c:url value='/etudiant/panier'/>">Mon panier</a>
-    </c:if>
-    <c:if test="${sessionScope.role == 'admin'}">
-        | <a href="<c:url value='/admin/inscrits'/>">Inscrits</a>
-        | <a href="<c:url value='/admin/modules/nouveau'/>">Nouveau module</a>
-    </c:if>
-    <form action="<c:url value='/recherche'/>" method="get" style="display:inline">
-        <input name="q" placeholder="Code ou intitulé">
-        <button>Rechercher</button>
-    </form>
-    <c:choose>
-        <c:when test="${not empty sessionScope.role}">
-            <form action="<c:url value='/deconnexion'/>" method="post" style="display:inline">
-                <button>Déconnexion</button>
-            </form>
-        </c:when>
-        <c:otherwise>
-            <a href="<c:url value='/connexion'/>">Connexion</a>
-        </c:otherwise>
-    </c:choose>
-</nav>
-<h1><c:out value="${titre}"/></h1>
+<header>
+    <h1>Inscript'ENSA</h1>
+    <nav aria-label="Navigation principale">
+        <a href="${pageContext.request.contextPath}/">Accueil</a>
+        <a href="${pageContext.request.contextPath}/modules">Modules</a>
+        <a href="${pageContext.request.contextPath}/connexion">Connexion</a>
+        <a href="${pageContext.request.contextPath}/etudiant/dossier">Mon dossier</a>
+        <a href="${pageContext.request.contextPath}/etudiant/panier">Mon panier</a>
+        <a href="${pageContext.request.contextPath}/admin/inscrits">Administration</a>
+    </nav>
+</header>
+<main>

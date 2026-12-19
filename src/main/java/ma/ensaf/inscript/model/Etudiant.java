@@ -1,13 +1,36 @@
 package ma.ensaf.inscript.model;
 
-/** Un étudiant. Mot de passe en clair : acceptable pour le TP 1 seulement (voir le TP 4). */
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+/** Un étudiant : une ligne de la table etudiant. Mot de passe en clair jusqu'au TP 3. */
+@Entity
+@Table(name = "etudiant")
 public class Etudiant {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)     // AUTO_INCREMENT de MySQL
+    private Long id;
+
+    @Column(unique = true)
     private String cne;
     private String nom;
     private String prenom;
     private String filiere;
+
+    @Column(name = "mot_de_passe")      // le nom de la colonne diffère du nom de l'attribut
     private String motDePasse;
+
+    @OneToMany(mappedBy = "etudiant")
+    private List<Inscription> inscriptions = new ArrayList<>();
 
     public Etudiant() {
     }
@@ -18,6 +41,10 @@ public class Etudiant {
         this.prenom = prenom;
         this.filiere = filiere;
         this.motDePasse = motDePasse;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getCne() {
@@ -58,5 +85,9 @@ public class Etudiant {
 
     public void setMotDePasse(String motDePasse) {
         this.motDePasse = motDePasse;
+    }
+
+    public List<Inscription> getInscriptions() {
+        return inscriptions;
     }
 }

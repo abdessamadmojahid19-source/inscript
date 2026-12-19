@@ -38,8 +38,15 @@ public class Rafale {
             envois.add(client.sendAsync(requete("/etudiant/panier", "action=valider"),
                     HttpResponse.BodyHandlers.ofString()));
         }
-        for (CompletableFuture<HttpResponse<String>> envoi : envois) {
-            envoi.join();
+        for (int i = 0; i < clients.size(); i++) {
+            HttpResponse<String> reponse = envois.get(i).join();
+            HttpRequest dossier = HttpRequest.newBuilder(URI.create(BASE + "/etudiant/dossier")).build();
+            String page = clients.get(i).send(dossier, HttpResponse.BodyHandlers.ofString()).body();
+            String message = page.lines()
+                    .filter(l -> l.contains("class=\"succes\""))
+                    .map(l -> l.replaceAll("<[^>]+>", "").replace("&#039;", "'").trim())
+                    .findFirst().orElse("(aucun message)");
+            System.out.println(comptes[i][0] + " : HTTP " + reponse.statusCode() + " - " + message);
         }
         System.out.println("Les trois validations sont terminées. Regardez " + BASE + "/modules/" + code
                 + " et " + BASE + "/admin/inscrits?code=" + code);

@@ -1,10 +1,7 @@
-<hr>
-<p>Année universitaire <c:out value="${initParam.anneeUniversitaire}"/></p>
-<p><small>
-    requestURI = <c:out value="${requestScope['jakarta.servlet.forward.request_uri']}"/> |
-    servletPath = <c:out value="${requestScope['jakarta.servlet.forward.servlet_path']}"/> |
-    pathInfo = <c:out value="${requestScope['jakarta.servlet.forward.path_info']}"/> |
-    queryString = <c:out value="${requestScope['jakarta.servlet.forward.query_string']}"/>
-</small></p>
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<footer>
+    <small>Inscript'ENSA — Année universitaire ${initParam.anneeUniversitaire}</small>
+</footer>
 </body>
 </html>

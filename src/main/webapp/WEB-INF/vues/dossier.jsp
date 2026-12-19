@@ -2,26 +2,40 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ include file="entete.jspf" %>
 
-<c:if test="${not empty flash}"><p><strong><c:out value="${flash}"/></strong></p></c:if>
+<h2>Mon dossier étudiant</h2>
+<c:if test="${not empty requestScope.flash}">
+    <p class="succes"><c:out value="${requestScope.flash}" /></p>
+</c:if>
+<p><strong>Nom :</strong> <c:out value="${requestScope.etudiant.prenom}" /> <c:out value="${requestScope.etudiant.nom}" /></p>
+<p><strong>CNE :</strong> <c:out value="${requestScope.etudiant.cne}" /></p>
+<p><strong>Filière :</strong> <c:out value="${requestScope.etudiant.filiere}" /></p>
+<p><strong>Modules dans le panier :</strong> <c:out value="${requestScope.nombrePanier}" /> —
+    <a href="${pageContext.request.contextPath}/etudiant/panier">Ouvrir le panier</a>
+</p>
+<p><strong>Étudiants actuellement connectés :</strong> <c:out value="${requestScope.connectes}" /></p>
+<p><strong>Identifiant de session :</strong> <c:out value="${requestScope.identifiantSession}" /></p>
+<p><strong>Durée d'inactivité maximale :</strong> <c:out value="${requestScope.delaiInactivite}" /> secondes</p>
 
-<p><c:out value="${etudiant.prenom}"/> <c:out value="${etudiant.nom}"/>
-    (<c:out value="${etudiant.cne}"/>, filière <c:out value="${etudiant.filiere}"/>)</p>
-
-<h2>Mes inscriptions</h2>
+<h3>Mes inscriptions</h3>
 <c:choose>
-    <c:when test="${empty inscriptions}"><p>Aucune inscription.</p></c:when>
+    <c:when test="${empty requestScope.inscriptions}"><p>Aucune inscription pour le moment.</p></c:when>
     <c:otherwise>
         <ul>
-            <c:forEach var="m" items="${inscriptions}">
-                <li><c:out value="${m.code}"/> - <c:out value="${m.intitule}"/> (S<c:out value="${m.semestre}"/>)</li>
+            <c:forEach var="inscription" items="${requestScope.inscriptions}">
+                <li><c:out value="${inscription.module.code}" /> —
+                    <c:out value="${inscription.module.intitule}" />
+                    (le <c:out value="${inscription.dateInscription}" />)</li>
             </c:forEach>
         </ul>
     </c:otherwise>
 </c:choose>
 
-<p>Modules dans le panier : <c:out value="${nbPanier}"/></p>
-<p>Étudiants connectés : <c:out value="${connectes}"/></p>
-<p>Session : <c:out value="${pageContext.session.id}"/>
-    (durée de vie : <c:out value="${pageContext.session.maxInactiveInterval}"/> s)</p>
+<h3>S'inscrire à tout un semestre</h3>
+<c:forEach var="semestre" items="${requestScope.semestres}">
+    <form method="post" action="${pageContext.request.contextPath}/etudiant/semestre">
+        <input type="hidden" name="semestre" value="${semestre}">
+        <button type="submit">S'inscrire à tout le semestre <c:out value="${semestre}" /></button>
+    </form>
+</c:forEach>
 
 <%@ include file="pied.jspf" %>

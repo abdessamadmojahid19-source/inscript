@@ -1,15 +1,34 @@
 package ma.ensaf.inscript.model;
 
-/** Un module d'enseignement : un JavaBean (constructeur vide, getters et setters). */
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+
+/** Un module d'enseignement : une ligne de la table module. */
+@Entity
+@Table(name = "module")
 public class Module {
 
+    @Id
     private String code;        // une lettre majuscule et trois chiffres : M231
+
     private String intitule;
     private String filiere;     // GI ou GM
     private int semestre;       // de 1 à 10
     private int places;         // places restantes
 
-    public Module() {
+     @Version
+    private int version;        // géré par JPA, jamais modifié par notre code
+
+    @OneToMany(mappedBy = "module")     // "module" = l'attribut de la classe Inscription
+    private List<Inscription> inscriptions = new ArrayList<>();
+
+    public Module() {           // constructeur sans paramètre : obligatoire pour JPA
     }
 
     public Module(String code, String intitule, String filiere, int semestre, int places) {
@@ -62,5 +81,13 @@ public class Module {
 
     public void setPlaces(int places) {
         this.places = places;
+    }
+
+    public int getVersion() {
+        return version;
+    }
+
+    public List<Inscription> getInscriptions() {
+        return inscriptions;
     }
 }

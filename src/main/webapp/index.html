@@ -1,17 +1,32 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<title>Inscript'ENSA - TP 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscript'ENSA - TP 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 35px auto; padding: 0 18px; line-height: 1.5; }
+        li { margin: 9px 0; }
+    </style>
 </head>
 <body>
-<h1>Inscript'ENSA - TP 1</h1>
+<h1>Inscript'ENSA — TP 2</h1>
+<p>Version 2 : vues JSP/JSTL, architecture MVC et catalogue persistant dans MySQL.</p>
 <ul>
-  <li><a href="modules">Catalogue des modules</a> (situation 1)</li>
-  <li><a href="recherche?q=jakarta">Recherche</a> (situation 2)</li>
-  <li><a href="connexion">Connexion</a> (situation 3) : D130000101 / salma2026, ou admin / admin2026</li>
-  <li><a href="etudiant/panier">Mon panier</a> et <a href="etudiant/dossier">mon dossier</a> (situations 3 et 4)</li>
-  <li><a href="admin/inscrits">Administration</a> (situation 4)</li>
+    <li><a href="modules">Catalogue des modules</a></li>
+    <li><a href="modules?filiere=GI">Modules GI</a> · <a href="modules?filiere=GM">Modules GM</a></li>
+    <li><a href="catalogue.csv">Télécharger le catalogue CSV</a></li>
+    <li><a href="recherche?q=jakarta">Rechercher « jakarta »</a></li>
+    <li><a href="connexion">Connexion</a></li>
+    <li><a href="etudiant/dossier">Mon dossier étudiant</a> · <a href="etudiant/panier">Mon panier</a></li>
+    <li><a href="admin/inscrits">Administration</a></li>
+    <li><a href="rapport">Raccourci /rapport (test du filtre FORWARD)</a></li>
 </ul>
+<h2>Comptes de démonstration</h2>
+<p>Salma : <code>D130000101</code> / <code>salma2026</code></p>
+<p>Ahmed : <code>D130000102</code> / <code>ahmed2026</code></p>
+<p>Youssef : <code>D130000103</code> / <code>youssef2026</code></p>
+<p>Hajar : <code>D130000104</code> / <code>hajar2026</code></p>
+<p>Administrateur : <code>admin</code> / <code>admin2026</code></p>
 </body>
 </html>
